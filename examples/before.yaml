@@ -1,0 +1,30 @@
+openapi: 3.1.0
+info: {title: Orders, version: '1.0.0'}
+paths:
+  /orders:
+    get:
+      parameters:
+        - {in: query, name: region, schema: {type: string}}
+      responses:
+        '200':
+          description: Orders
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/Order'}
+  /legacy:
+    get:
+      responses:
+        '200': {description: Export}
+components:
+  schemas:
+    Order:
+      type: object
+      required: [id, status]
+      properties:
+        id: {type: integer}
+        status:
+          type: string
+          enum: [queued, sent]
+        note: {type: string}
