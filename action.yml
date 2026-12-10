@@ -1,0 +1,40 @@
+name: API Change Monitor
+description: Report breaking changes between two OpenAPI 3.0 or 3.1 specs
+branding:
+  icon: git-pull-request
+  color: blue
+inputs:
+  before:
+    description: Path to the original OpenAPI specification
+    required: true
+  after:
+    description: Path to the proposed OpenAPI specification
+    required: true
+  fail-on:
+    description: Gate on breaking changes, on any review finding, or leave empty for reporting only
+    default: breaking
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+    - id: compare
+      shell: bash
+      env:
+        MONITOR_ACTION: ${{ github.action_path }}
+        MONITOR_BEFORE: ${{ inputs.before }}
+        MONITOR_AFTER: ${{ inputs.after }}
+        MONITOR_FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        output="$(mktemp -d "$RUNNER_TEMP/api-change-monitor.XXXXXX")/openapi-report.json"
+        printf 'report=%s\n' "$output" >> "$GITHUB_OUTPUT"
+        flags=()
+        if [[ -n "$MONITOR_FAIL_ON" ]]; then flags+=(--fail-on "$MONITOR_FAIL_ON"); fi
+        node "$MONITOR_ACTION/monitor.mjs" --out "$output" "${flags[@]}" -- "$MONITOR_BEFORE" "$MONITOR_AFTER"
+    - uses: actions/upload-artifact@v4
+      if: ${{ always() && steps.compare.outputs.report != '' }}
+      with:
+        name: openapi-change-report
+        path: ${{ steps.compare.outputs.report }}
+        if-no-files-found: warn

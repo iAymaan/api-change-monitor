@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="قارن عقود OpenAPI واعرف التغييرات اللي ممكن تكسر تكاملات العملاء.">
+<title>API Change Monitor | اعرف أثر تغيير الـ API قبل الإصدار</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head><body>
+<header><nav class="wrap"><a class="brand" href="./" dir="ltr"><img src="logo.png" width="32" height="32" alt="">API Change Monitor</a><a href="https://github.com/iAymaan/api-change-monitor">GitHub ↗</a></nav></header>
+<main class="wrap">
+<section class="hero"><img src="logo.png" alt="" width="80" height="80"><h1>اعرف أثر تغيير الـ API قبل الإصدار</h1><p>قارن عقود OpenAPI واعرف التغييرات اللي ممكن تكسر تكاملات العملاء.</p></section>
+<section class="panel">
+  <h2>قارن نسختين من عقد OpenAPI</h2>
+  <div class="cols">
+    <div class="stack"><label>ملف الإصدار السابق<input id="file-before" type="file" accept=".yaml,.yml,.json"></label><label>العقد السابق<textarea dir="ltr" id="before" rows="10" spellcheck="false"></textarea></label></div>
+    <div class="stack"><label>ملف الإصدار الجديد<input id="file-after" type="file" accept=".yaml,.yml,.json"></label><label>العقد الجديد<textarea dir="ltr" id="after" rows="10" spellcheck="false"></textarea></label></div>
+  </div>
+  <div class="controls">
+    <button class="primary" id="compare">قارن العقدين</button><button id="sample">جرّب مثالًا</button><button id="download" disabled>نزّل التقرير</button>
+  </div>
+  <p id="status" role="status"></p>
+</section>
+<section class="panel" id="results" hidden>
+  <h2>أثر التغييرات</h2>
+  <div id="stats" class="stats"></div>
+  <label>تصفية الملاحظات <select id="filter"><option value="all">الكل</option><option value="breaking">تغييرات كاسرة</option><option value="review">تحتاج مراجعة</option></select></label>
+  <div id="findings"></div>
+</section>
+<section class="panel">
+  <h2>افحص العقد عند كل إصدار</h2>
+  <pre dir="ltr">node monitor.mjs before.yaml after.yaml --out report.json --fail-on breaking</pre>
+  <a href="https://github.com/iAymaan/api-change-monitor#github-actions">إعداد GitHub Actions ↗</a>
+</section>
+
+</main>
+<footer class="wrap"><a href="https://github.com/iAymaan/api-change-monitor/blob/main/LICENSE">MIT</a><span>API Change Monitor</span></footer>
+</body></html>
